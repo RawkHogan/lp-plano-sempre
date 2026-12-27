@@ -90,7 +90,7 @@
                 </div>
 
                 <div class="hidden md:block">
-                    <a href="#contratar" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-base font-bold rounded-full text-white bg-accent hover:bg-accent-600 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                    <a href="https://api.whatsapp.com/send?phone=558440002002&amp;text=Ol%C3%A1%2C%20tenho%20interesse%20em%20saber%20mais%20sobre%20o%20Plano%20Sempre." target="_blank" rel="noopener" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-base font-bold rounded-full text-white bg-accent hover:bg-accent-600 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5">
                         Simular Agora
                     </a>
                 </div>
@@ -111,7 +111,7 @@
                 <a href="#sobre" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-accent hover:bg-slate-50 rounded-md transition-colors">Por que escolher</a>
                 <a href="#beneficios" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-accent hover:bg-slate-50 rounded-md transition-colors">Benefícios</a>
                 <a href="#faq" class="mobile-link block px-3 py-3 text-base font-medium text-slate-700 hover:text-accent hover:bg-slate-50 rounded-md transition-colors">Dúvidas</a>
-                <a href="#contratar" class="mobile-link mt-4 w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-full text-white bg-accent hover:bg-accent-600 transition-all shadow-sm">
+                <a href="https://api.whatsapp.com/send?phone=558440002002&amp;text=Ol%C3%A1%2C%20tenho%20interesse%20em%20saber%20mais%20sobre%20o%20Plano%20Sempre." target="_blank" rel="noopener" class="mobile-link mt-4 w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-bold rounded-full text-white bg-accent hover:bg-accent-600 transition-all shadow-sm">
                     Simular Agora
                 </a>
             </div>
@@ -141,7 +141,7 @@
                     Proteção completa para sua família com o plano funerário que cabe no seu bolso.
                 </p>
 
-                <a href="#contratar" class="inline-flex justify-center items-center px-7 py-3.5 text-base font-bold rounded-full text-white bg-accent hover:bg-accent-600 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+                <a href="https://api.whatsapp.com/send?phone=558440002002&amp;text=Ol%C3%A1%2C%20tenho%20interesse%20em%20saber%20mais%20sobre%20o%20Plano%20Sempre." target="_blank" rel="noopener" class="inline-flex justify-center items-center px-7 py-3.5 text-base font-bold rounded-full text-white bg-accent hover:bg-accent-600 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
                     Proteger Minha Família
                     <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
                 </a>
@@ -434,15 +434,16 @@
         // Lógica do Menu Mobile
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        const mobileIcon = document.getElementById('mobile-menu-icon');
+        // O Lucide recria o SVG a cada createIcons(), então busca o ícone de novo a cada uso
+        const setMobileIcon = (nome) => document.getElementById('mobile-menu-icon').setAttribute('data-lucide', nome);
 
         if (mobileBtn) {
             mobileBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
                 if (mobileMenu.classList.contains('hidden')) {
-                    mobileIcon.setAttribute('data-lucide', 'menu');
+                    setMobileIcon('menu');
                 } else {
-                    mobileIcon.setAttribute('data-lucide', 'x');
+                    setMobileIcon('x');
                 }
                 lucide.createIcons();
             });
@@ -452,7 +453,7 @@
         document.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
-                mobileIcon.setAttribute('data-lucide', 'menu');
+                setMobileIcon('menu');
                 lucide.createIcons();
             });
         });
